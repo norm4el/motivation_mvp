@@ -12,7 +12,7 @@
     .muted{color:rgba(238,242,255,.72)}
     .small{font-size:13px}
     .grid{display:grid;gap:14px;grid-template-columns:1fr}
-    @media(min-width:980px){.grid{grid-template-columns:1fr 1fr}}
+    @media(min-width:980px){.grid{grid-template-columns:1.45fr .9fr;align-items:start}}
     .card{background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:16px;padding:16px}
     .label{font-size:12px;letter-spacing:.08em;text-transform:uppercase;color:rgba(238,242,255,.7)}
     .timer{font-size:46px;font-weight:950;margin:8px 0 12px}
@@ -51,7 +51,7 @@
 
     .characterCard{min-height:560px}
     .characterStage{
-      position:relative;height:420px;border-radius:20px;border:1px solid rgba(255,255,255,.12);
+      position:relative;height:420px;width:68%;margin:12px auto 0;border-radius:20px;border:1px solid rgba(255,255,255,.12);
       overflow:hidden;
       background:
         radial-gradient(circle at 50% 28%, rgba(99,102,241,.25), rgba(0,0,0,0) 58%),
@@ -65,7 +65,7 @@
       pointer-events:none;
     }
     .charImg{
-      position:relative;height:95%;width:auto;object-fit:contain;
+      position:relative;height:88%;width:auto;object-fit:contain;
       filter: drop-shadow(0 22px 42px rgba(0,0,0,.65));
       transition: transform .25s ease, filter .25s ease, opacity .18s ease;
       opacity: 1;
@@ -74,7 +74,7 @@
       transform: translateY(-10px) scale(1.03);
       filter: drop-shadow(0 32px 64px rgba(99,102,241,.45));
     }
-    .charMeta{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:12px}
+    .charMeta{display:flex;gap:12px;align-items:center;justify-content:space-between;margin-top:14px}
     @keyframes pop { 0%{transform:scale(1)} 35%{transform:scale(1.12)} 100%{transform:scale(1)} }
     .pop{animation:pop 260ms ease}
 
@@ -150,50 +150,6 @@
     <!-- ====== MAIN ====== -->
     <section class="tabPage" id="tab-main">
       <div class="grid">
-        <div class="card characterCard">
-          <div class="label">Персонаж</div>
-
-          <div class="characterStage" id="charStage">
-            <div class="stageGlow"></div>
-            <img id="charImg" class="charImg" src="assets/char_01.png" alt="character">
-          </div>
-
-          <div class="charMeta">
-            <div>
-              <div class="label">Уровень</div>
-              <div id="level" class="stat">1</div>
-            </div>
-            <div>
-              <div class="label">Титул</div>
-              <div id="rank" class="pill">Новичок</div>
-            </div>
-          </div>
-
-          <div id="reward" class="muted small" style="margin-top:10px">Награда: —</div>
-
-          <div style="margin-top:14px">
-            <div class="label">Прогресс до следующего уровня</div>
-            <div class="bar"><div id="fill" class="fill"></div></div>
-            <div id="ptext" class="muted small">0%</div>
-          </div>
-          <!-- ===== HABITS ===== -->
-<div class="card" style="margin-top:16px;padding:14px;border-radius:14px">
-  <div class="row">
-    <div class="label">Привычки</div>
-    <button id="addHabit" class="okbtn">＋</button>
-  </div>
-
-  <div id="habits" style="margin-top:10px"></div>
-
-  <p class="muted small" style="margin-top:10px">
-    7 дней: зелёный — выполнено, красный — нет. Чекбокс — отметить сегодня.
-  </p>
-</div>
-
-
-          
-        </div>
-
         <div class="card">
           <div class="label">Сессия</div>
 
@@ -284,7 +240,50 @@
             На перерыве контроль пауза - можно встать/уйти.
           </p>
         </div>
-      </div>
+
+        <div class="card characterCard">
+          <div class="label">Персонаж</div>
+
+          <div class="characterStage" id="charStage">
+            <div class="stageGlow"></div>
+            <img id="charImg" class="charImg" src="assets/char_01.png" alt="character">
+          </div>
+
+          <div class="charMeta">
+            <div>
+              <div class="label">Уровень</div>
+              <div id="level" class="stat">1</div>
+            </div>
+            <div>
+              <div class="label">Титул</div>
+              <div id="rank" class="pill">Новичок</div>
+            </div>
+          </div>
+
+          <div id="reward" class="muted small" style="margin-top:10px">Награда: —</div>
+
+          <div style="margin-top:14px">
+            <div class="label">Прогресс до следующего уровня</div>
+            <div class="bar"><div id="fill" class="fill"></div></div>
+            <div id="ptext" class="muted small">0%</div>
+          </div>
+          <!-- ===== HABITS ===== -->
+<div class="card" style="margin-top:16px;padding:14px;border-radius:14px">
+  <div class="row">
+    <div class="label">Привычки</div>
+    <button id="addHabit" class="okbtn">＋</button>
+  </div>
+
+  <div id="habits" style="margin-top:10px"></div>
+
+  <p class="muted small" style="margin-top:10px">
+    7 дней: зелёный — выполнено, красный — нет. Чекбокс — отметить сегодня.
+  </p>
+</div>
+
+
+          
+        </div></div>
     </section>
 
     <!-- ====== FEATURES ====== -->
